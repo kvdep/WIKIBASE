@@ -1,3 +1,11 @@
+# Agents files
+.agents/*
+AGENTS.md
+
+# Environment files
+.venv
+.env
+
 # LibreOffice temporary lock files
 .~lock.*
 *.tmp

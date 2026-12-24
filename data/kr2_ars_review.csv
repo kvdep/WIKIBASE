@@ -1,0 +1,126 @@
+﻿Корпус,№,Тип,Вопрос,Эталон,Бейзлайн,Оценка задания 1,Оценка бейзлайна,Наш метод,Оценка метода,Обоснование
+Исходный,1,Графовый,У каких библиотек экосистемы PyTorch в графе зарегистрировано более 20 версий? Укажите названия и число версий.,"23 библиотеки: pytorch-pretrained-bert 242, pytorch-transformers 242, PyTorch Lightning 208, accelerate 67, torchmetrics 63, open-clip-torch 57, Pyserini 57, botorch 55, rotary-embedding-torch 53, timm 51, allennlp 47, kornia 42, catalyst 36, peft 36, pyro-ppl 36, torchvision 29, gpytorch 28, flair 27, nerfacc 26, torchaudio 24, hummingbird-ml 23, PyKEEN 22, triton 22.","Библиотеки экосистемы PyTorch с более чем 20 зарегистрированными версиями:
+
+1. pyro-ppl - 36 версий
+2. torchvision - 29 версий
+3. gpytorch - 28 версий
+4. torchaudio - 24 версии
+5. pytorch-transformers - 242 версии
+6. Pyserini - 57 версий
+7. rotary-embedding-torch - 53 версии",неверно,неверно,"Библиотеки экосистемы PyTorch с более чем 20 версиями:
+
+1. pytorch-pretrained-bert - 242
+2. pytorch-transformers - 242
+3. PyTorch Lightning - 208
+4. accelerate - 67
+5. torchmetrics - 63
+6. open-clip-torch - 57
+7. Pyserini - 57
+8. botorch - 55
+9. rotary-embedding-torch - 53
+10. timm - 51
+11. allennlp - 47
+12. kornia - 42
+13. catalyst - 36
+14. peft - 36
+15. pyro-ppl - 36
+16. torchvision - 29
+17. gpytorch - 28
+18. flair - 27
+19. nerfacc - 26
+20. torchaudio - 24
+21. hummingbird-ml - 23
+22. PyKEEN - 22
+23. triton - 22",верно,Бейзлайн назвал 7 из 23 библиотек. В новом ответе совпали все 23 пары.
+Исходный,2,Графовый,Сколько различных библиотек связано в графе с каждой лицензией?,"лицензия MIT — 23, Apache License 2.0 — 21, модифицированная лицензия BSD — 6, 2-пунктная лицензия BSD — 2, Free To Use But Restricted — 1.","По данным фрагментов, количество библиотек, связанных с каждой лицензией, следующее:
+
+- Модифицированная лицензия BSD: 1 библиотека (PyTorch)
+- Лицензия MIT: 5 библиотек (clean-fid, facexlib, nerfacc, tomesd, torchdiffeq)
+- Apache License 2.0: 1 библиотека (flexgen)
+- 2-пунктная лицензия BSD: 1 библиотека (lpips)",неверно,неверно,"Лицензия MIT | 23  
+Apache License 2.0 | 21  
+модифицированная лицензия BSD | 6  
+2-пунктная лицензия BSD | 2  
+Free To Use But Restricted | 1",верно,В первом ответе пропущена лицензия и неверны частоты. Во втором совпали все пять групп.
+Исходный,3,Графовый,Какие пять библиотек занимают первые места по числу зарегистрированных в графе версий? При равенстве расположите их по названию.,"pytorch-pretrained-bert — 242, pytorch-transformers — 242, PyTorch Lightning — 208, accelerate — 67, torchmetrics — 63.","Первые пять библиотек по числу зарегистрированных версий:
+
+1. facexlib - 5
+2. tomesd - 3
+3. clean-fid - 0
+4. nerfacc - 0
+5. torchvision - 0",неверно,неверно,"pytorch-pretrained-bert  
+pytorch-transformers  
+PyTorch Lightning  
+accelerate  
+torchmetrics",верно,У бейзлайна неверный состав. Новый ответ даёт все пять имён в нужном порядке. Число версий в вопросе не запрошено.
+Исходный,4,Графовый,Какие библиотеки компьютерного зрения зависят от PyTorch и распространяются по лицензии Apache License 2.0? Укажите ссылки на их репозитории.,"effdet — https://github.com/rwightman/efficientdet-pytorch, gfpgan — https://github.com/TencentARC/GFPGAN, kornia — https://github.com/kornia/kornia, timm — https://github.com/huggingface/pytorch-image-models.","Библиотеки компьютерного зрения, которые зависят от PyTorch и распространяются по лицензии Apache License 2.0:
+
+1. Pyserini - репозиторий: https://github.com/castorini/pyserini
+2. timm - репозиторий: https://github.com/huggingface/pytorch-image-models",неверно,неверно,"Библиотеки компьютерного зрения, которые зависят от PyTorch и распространяются по лицензии Apache License 2.0:
+
+1. effdet - https://github.com/rwightman/efficientdet-pytorch
+2. gfpgan - https://github.com/TencentARC/GFPGAN
+3. kornia - https://github.com/kornia/kornia
+4. timm - https://github.com/huggingface/pytorch-image-models",верно,Вместо полного списка бейзлайн включил Pyserini. Во втором ответе все четыре пары с URL верны.
+Исходный,5,Графовый,"Какие десять различных сочетаний библиотеки, номера версии и даты выпуска идут первыми по дате публикации в 2023 году? При равенстве дат отсортируйте по названию библиотеки и номеру версии как строке.","pyro-ppl 1.8.4 от 2023-01-03, gpytorch 1.9.1 от 2023-01-04, open-clip-torch 2.9.2 от 2023-01-05, botorch 0.8.1 от 2023-01-06, open-clip-torch 2.9.3 от 2023-01-09, PyTorch Lightning 1.9.0 от 2023-01-17, nerfacc 0.3.3 от 2023-01-18, open-clip-torch 2.10.0 от 2023-01-23, open-clip-torch 2.10.1 от 2023-01-24, pytorch-pretrained-bert 4.26.0 от 2023-01-25.","В предоставленных фрагментах нет информации о датах публикации библиотек в 2023 году. Поэтому я не могу перечислить десять различных сочетаний библиотеки, номера версии и даты выпуска.",неверно,неверно,"1. pyro-ppl | 1.8.4 | 2023-01-03T00:00:00+00:00
+2. gpytorch | 1.9.1 | 2023-01-04T00:00:00+00:00
+3. open-clip-torch | 2.9.2 | 2023-01-05T00:00:00+00:00
+4. botorch | 0.8.1 | 2023-01-06T00:00:00+00:00
+5. open-clip-torch | 2.9.3 | 2023-01-09T00:00:00+00:00
+6. PyTorch Lightning | 1.9.0 | 2023-01-17T00:00:00+00:00
+7. nerfacc | 0.3.3 | 2023-01-18T00:00:00+00:00
+8. open-clip-torch | 2.10.0 | 2023-01-23T00:00:00+00:00
+9. open-clip-torch | 2.10.1 | 2023-01-24T00:00:00+00:00
+10. pytorch-pretrained-bert | 4.26.0 | 2023-01-25T00:00:00+00:00",верно,"Бейзлайн не нашёл дат. Совпали все десять троек нового ответа, включая порядок и даты."
+Исходный,6,Графовый,Какие записи библиотек классифицированы в графе как библиотеки обработки естественного языка NLP? Укажите адреса их репозиториев.,"STonKGs — https://github.com/stonkgs/stonkgs
+Stanza — https://github.com/stanfordnlp/stanza
+allennlp — https://github.com/allenai/allennlp
+attacut — https://github.com/PyThaiNLP/attacut
+bert-score — https://github.com/Tiiiger/bert_score
+flair — https://github.com/flairNLP/flair
+fschat — https://github.com/lm-sys/fastchat
+peft — https://github.com/huggingface/peft
+pytorch-pretrained-bert — https://github.com/huggingface/transformers
+pytorch-transformers — https://github.com/huggingface/transformers
+snorkel — https://github.com/snorkel-team/snorkel
+torchtext — https://github.com/pytorch/text","Записи библиотек, классифицированные как библиотеки обработки естественного языка (NLP), и адреса их репозиториев:
+
+1. allennlp - https://github.com/allenai/allennlp
+2. pytorch-pretrained-bert - https://github.com/huggingface/transformers
+3. pytorch-transformers - https://github.com/huggingface/transformers
+4. STonKGs - https://github.com/stonkgs/stonkgs
+5. torchtext - https://github.com/pytorch/text
+6. peft - https://github.com/huggingface/peft
+7. flair - https://github.com/flairNLP/flair",неверно,неверно,"Записи библиотек, классифицированные как библиотеки обработки естественного языка NLP, и их репозитории:
+
+1. STonKGs - https://github.com/stonkgs/stonkgs
+2. Stanza - https://github.com/stanfordnlp/stanza
+3. allennlp - https://github.com/allenai/allennlp
+4. attacut - https://github.com/PyThaiNLP/attacut
+5. bert-score - https://github.com/Tiiiger/bert_score
+6. flair - https://github.com/flairNLP/flair
+7. fschat - https://github.com/lm-sys/fastchat
+8. peft - https://github.com/huggingface/peft
+9. pytorch-pretrained-bert - https://github.com/huggingface/transformers
+10. pytorch-transformers - https://github.com/huggingface/transformers
+11. snorkel - https://github.com/snorkel-team/snorkel
+12. torchtext - https://github.com/pytorch/text",верно,"Семь записей вместо двенадцати у бейзлайна. Во втором ответе сохранены все 12 пар, включая две записи с общим URL."
+Исходный,7,Текстовый,"Какие виды алгоритмов предоставляет Kornia, согласно вступлению её README?",Дифференцируемые алгоритмы обработки изображений и геометрического компьютерного зрения.,"Kornia предоставляет набор дифференцируемых алгоритмов обработки изображений и геометрического зрения. Включает более 1200 операторов, таких как модели камер, эпиполярная геометрия, детекция и описание признаков, морфология, цветовые преобразования и метрики изображений.",верно,верно,Kornia предоставляет алгоритмы для дифференцируемой обработки изображений и геометрического зрения.,верно,Оба ответа называют обработку изображений и геометрическое зрение с дифференцируемыми алгоритмами.
+Исходный,8,Текстовый,"Где началась разработка Pyro и кто поддерживает проект, согласно README?","Разработка началась в Uber AI, проект поддерживают участники сообщества.","Разработка Pyro началась в Uber AI. Проект поддерживается сообществом, включая команду из Broad Institute.",верно,верно,"Разработка Pyro началась в Uber AI, и проект активно поддерживается сообществом, включая команду в Broad Institute.",верно,Оба указывают Uber AI и сообщество. Упоминание команды Broad Institute подтверждено.
+Исходный,9,Текстовый,На каких вычислительных конфигурациях Accelerate позволяет запускать один скрипт PyTorch и какие форматы смешанной точности перечислены в README?,"Один CPU, один GPU, несколько GPU и TPU; форматы смешанной точности: FP8, FP16 и BF16.","Accelerate позволяет запускать один скрипт PyTorch на следующих вычислительных конфигурациях: один CPU, один GPU, несколько GPU и TPU. 
+
+Форматы смешанной точности, перечисленные в README: fp8, fp16, bf16.",верно,верно,"Accelerate позволяет запускать один скрипт PyTorch на следующих вычислительных конфигурациях: single CPU, single GPU, multi-GPUs и TPUs. 
+
+Форматы смешанной точности, перечисленные в README: fp8, fp16, bf16.",верно,Оба перечисляют четыре конфигурации и три формата точности.
+Исходный,10,Текстовый,Какие методы атрибуции перечислены во вступительном абзаце README библиотеки Captum?,"Integrated Gradients, saliency maps, SmoothGrad и VarGrad.","В вступительном абзаце README библиотеки Captum перечислены следующие методы атрибуции: Integrated Gradients, Testing with Concept Activation Vectors (TCAV), TracIn influence functions, а также saliency maps, smoothgrad и vargrad.",верно,неверно,"Перечисленные методы атрибуции в README библиотеки Captum: интегрированные градиенты, карты значимости, smoothgrad, vargrad и другие.",верно,Бейзлайн добавил TCAV и TracIn из другого абзаца. Новый ответ перечислил все четыре метода из введения.
+Исходный,11,Комбинированный,Какая библиотека компьютерного зрения с лицензией Apache 2.0 имеет больше всего зарегистрированных версий в графе? Приведите четыре семейства моделей с предобученными вариантами из её README.,"timm с 51 версией; семейства с предобученными вариантами: ConvNeXt, ResNet, Swin Transformer и Vision Transformer ViT.","Библиотека компьютерного зрения с лицензией Apache 2.0, имеющая больше всего зарегистрированных версий, это timm с 51 зарегистрированной версией. Четыре семейства моделей с предобученными вариантами из её README не указаны в предоставленных фрагментах.",неверно,неверно,"Библиотека компьютерного зрения с лицензией Apache 2.0, имеющая больше всего зарегистрированных версий, это timm с 51 версией. Четыре семейства моделей с предобученными вариантами из её README: ViT, EVA, BEiT, RepViT.",неверно,Бейзлайн указал на нехватку текста. Новый ответ перечислил архитектуры из новостей без подтверждения предобученных весов.
+Исходный,12,Комбинированный,Какая библиотека вероятностного и графового машинного обучения с лицензией MIT имеет ровно 22 зарегистрированные версии в графе? Какие операции над моделями эмбеддингов указаны в её README и какая модель показана в примере?,"PyKEEN, лицензия MIT, 22 версии; обучение и оценка моделей эмбеддингов графов знаний, в примере показана модель TransE на наборе Nations.","Библиотека вероятностного и графового машинного обучения с лицензией MIT, имеющая ровно 22 зарегистрированные версии, не указана в предоставленных фрагментах. 
+
+Из фрагментов известно, что библиотека hummingbird-ml имеет 23 зарегистрированные версии и лицензирована под MIT. В её README упоминаются операции, связанные с преобразованием моделей в PyTorch и TorchScript, а также использование GEMM для выполнения вычислений. В примере показано простое дерево решений.",неверно,неверно,"Библиотека вероятностного и графового машинного обучения с лицензией MIT, имеющая 22 зарегистрированные версии, это PyKEEN. В её README указаны операции над моделями эмбеддингов, такие как тренировка и оценка моделей. В примере показана модель TransE.",верно,"Бейзлайн выбрал hummingbird-ml. Новый ответ верно указывает PyKEEN, обучение, оценку и TransE. Набор данных в вопросе не запрошен."
+Расширенный,11,Комбинированный,Какая библиотека компьютерного зрения с лицензией Apache 2.0 имеет больше всего зарегистрированных версий в графе? Приведите четыре семейства моделей с предобученными вариантами из её README.,"timm с 51 версией; семейства с предобученными вариантами: ConvNeXt, ResNet, Swin Transformer и Vision Transformer ViT.","Библиотека компьютерного зрения с лицензией Apache 2.0, имеющая больше всего зарегистрированных версий, это timm с 51 зарегистрированной версией. Четыре семейства моделей с предобученными вариантами из её README не указаны в предоставленных фрагментах.",,неверно,"Библиотека компьютерного зрения с лицензией Apache 2.0, имеющая больше всего зарегистрированных версий, это timm с 51 версией.
+
+Четыре семейства моделей с предобученными вариантами из её README:
+1. BEiT
+2. EfficientNet
+3. ResNet
+4. Vision Transformer",верно,В top-8 вошла только карточка timm. В новом ответе все четыре семейства подтверждены разделом Models.

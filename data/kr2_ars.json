@@ -1,0 +1,183 @@
+{
+  "runs": {
+    "1": {
+      "936bb6d4d92a1758f103e0de548058e6c6c2324ea2e9941bfd195cc3d0596c25": {
+        "question": "У каких библиотек экосистемы PyTorch в графе зарегистрировано более 20 версий? Укажите названия и число версий.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095643-34PL73aLbnJ7KCzFvmWi",
+        "answer": "Библиотеки экосистемы PyTorch с более чем 20 версиями:\n\n1. pytorch-pretrained-bert - 242\n2. pytorch-transformers - 242\n3. PyTorch Lightning - 208\n4. accelerate - 67\n5. torchmetrics - 63\n6. open-clip-torch - 57\n7. Pyserini - 57\n8. botorch - 55\n9. rotary-embedding-torch - 53\n10. timm - 51\n11. allennlp - 47\n12. kornia - 42\n13. catalyst - 36\n14. peft - 36\n15. pyro-ppl - 36\n16. torchvision - 29\n17. gpytorch - 28\n18. flair - 27\n19. nerfacc - 26\n20. torchaudio - 24\n21. hummingbird-ml - 23\n22. PyKEEN - 22\n23. triton - 22"
+      },
+      "0a73d3d00e67369cca1f9b275978e5ea62131e2e2d9bcd5bde5d62bc2637b06f": {
+        "question": "Сколько различных библиотек связано в графе с каждой лицензией?",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095648-to7TTQOxVKbQ4v5qwcio",
+        "answer": "Лицензия MIT | 23  \nApache License 2.0 | 21  \nмодифицированная лицензия BSD | 6  \n2-пунктная лицензия BSD | 2  \nFree To Use But Restricted | 1"
+      },
+      "61d2e98423bb256b5583187975571acaab9f292c3a8be1b111914d949c95ef0f": {
+        "question": "Какие пять библиотек занимают первые места по числу зарегистрированных в графе версий? При равенстве расположите их по названию.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095650-gMnQrHDJeTuX00hE4oTu",
+        "answer": "pytorch-pretrained-bert  \npytorch-transformers  \nPyTorch Lightning  \naccelerate  \ntorchmetrics"
+      },
+      "33d1fc4e21071450300c92f0fa89d74504f16a9631431edca8ebd38a11c4d14a": {
+        "question": "Какие библиотеки компьютерного зрения зависят от PyTorch и распространяются по лицензии Apache License 2.0? Укажите ссылки на их репозитории.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095652-bitrc4FTO0zGwvIUeld9",
+        "answer": "Библиотеки компьютерного зрения, которые зависят от PyTorch и распространяются по лицензии Apache License 2.0:\n\n1. effdet - https://github.com/rwightman/efficientdet-pytorch\n2. gfpgan - https://github.com/TencentARC/GFPGAN\n3. kornia - https://github.com/kornia/kornia\n4. timm - https://github.com/huggingface/pytorch-image-models"
+      },
+      "3f18b15e786e7d8f771129c8e791c9c39b287abf48251e125230dc63c3a36235": {
+        "question": "Какие десять различных сочетаний библиотеки, номера версии и даты выпуска идут первыми по дате публикации в 2023 году? При равенстве дат отсортируйте по названию библиотеки и номеру версии как строке.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095655-HdRGsOTqLd0t4kk7csir",
+        "answer": "1. pyro-ppl | 1.8.4 | 2023-01-03T00:00:00+00:00\n2. gpytorch | 1.9.1 | 2023-01-04T00:00:00+00:00\n3. open-clip-torch | 2.9.2 | 2023-01-05T00:00:00+00:00\n4. botorch | 0.8.1 | 2023-01-06T00:00:00+00:00\n5. open-clip-torch | 2.9.3 | 2023-01-09T00:00:00+00:00\n6. PyTorch Lightning | 1.9.0 | 2023-01-17T00:00:00+00:00\n7. nerfacc | 0.3.3 | 2023-01-18T00:00:00+00:00\n8. open-clip-torch | 2.10.0 | 2023-01-23T00:00:00+00:00\n9. open-clip-torch | 2.10.1 | 2023-01-24T00:00:00+00:00\n10. pytorch-pretrained-bert | 4.26.0 | 2023-01-25T00:00:00+00:00"
+      },
+      "53931b3392e7bd6d8cbb39562829d0deb647dad2b8da9045fad4923d45979359": {
+        "question": "Какие записи библиотек классифицированы в графе как библиотеки обработки естественного языка NLP? Укажите адреса их репозиториев.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095662-L0sVVSmv0okuTRuZosLO",
+        "answer": "Записи библиотек, классифицированные как библиотеки обработки естественного языка NLP, и их репозитории:\n\n1. STonKGs - https://github.com/stonkgs/stonkgs\n2. Stanza - https://github.com/stanfordnlp/stanza\n3. allennlp - https://github.com/allenai/allennlp\n4. attacut - https://github.com/PyThaiNLP/attacut\n5. bert-score - https://github.com/Tiiiger/bert_score\n6. flair - https://github.com/flairNLP/flair\n7. fschat - https://github.com/lm-sys/fastchat\n8. peft - https://github.com/huggingface/peft\n9. pytorch-pretrained-bert - https://github.com/huggingface/transformers\n10. pytorch-transformers - https://github.com/huggingface/transformers\n11. snorkel - https://github.com/snorkel-team/snorkel\n12. torchtext - https://github.com/pytorch/text"
+      },
+      "3e9db0c1253002139d6f1fed076425124ac0f366b11da7164d431afccf51f7f0": {
+        "question": "Какие виды алгоритмов предоставляет Kornia, согласно вступлению её README?",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095667-mQYuwtwAhKi7J6aeyph0",
+        "answer": "Kornia предоставляет алгоритмы для дифференцируемой обработки изображений и геометрического зрения."
+      },
+      "62575ca057f9c8cab60e029a870caf126f0df9338e5ad341e3bc868525dfc895": {
+        "question": "Где началась разработка Pyro и кто поддерживает проект, согласно README?",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095669-xuydqHpdr845Xx18zJ3w",
+        "answer": "Разработка Pyro началась в Uber AI, и проект активно поддерживается сообществом, включая команду в Broad Institute."
+      },
+      "79c7ed5ac71da882582b154931d53cb85254abf90300061eefc709c03b2eb6c3": {
+        "question": "На каких вычислительных конфигурациях Accelerate позволяет запускать один скрипт PyTorch и какие форматы смешанной точности перечислены в README?",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095671-b8myWh4nJdRLwHlxWG01",
+        "answer": "Accelerate позволяет запускать один скрипт PyTorch на следующих вычислительных конфигурациях: single CPU, single GPU, multi-GPUs и TPUs. \n\nФорматы смешанной точности, перечисленные в README: fp8, fp16, bf16."
+      },
+      "edaf48cf7b79e1313a9ad72faa564569758ca121457ee858cced2ebe459af776": {
+        "question": "Какие методы атрибуции перечислены во вступительном абзаце README библиотеки Captum?",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095673-1VpGELGiwROpBFUbKJQH",
+        "answer": "Перечисленные методы атрибуции в README библиотеки Captum: интегрированные градиенты, карты значимости, smoothgrad, vargrad и другие."
+      },
+      "64b94a914afa20fb5da0f3fbab3adda0d799077836bd7a49a51abcd41cdb938b": {
+        "question": "Какая библиотека компьютерного зрения с лицензией Apache 2.0 имеет больше всего зарегистрированных версий в графе? Приведите четыре семейства моделей с предобученными вариантами из её README.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095675-UVVSyDSlF5b2Vg0uVUiY",
+        "answer": "Библиотека компьютерного зрения с лицензией Apache 2.0, имеющая больше всего зарегистрированных версий, это timm с 51 версией. Четыре семейства моделей с предобученными вариантами из её README: ViT, EVA, BEiT, RepViT."
+      },
+      "7b95c305d2f9cd5866c385692b24eb91800cde62787a9430c0b6694bffbdc5d6": {
+        "question": "Какая библиотека вероятностного и графового машинного обучения с лицензией MIT имеет ровно 22 зарегистрированные версии в графе? Какие операции над моделями эмбеддингов указаны в её README и какая модель показана в примере?",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095677-yAdvwiKLDhphUOOI3hHX",
+        "answer": "Библиотека вероятностного и графового машинного обучения с лицензией MIT, имеющая 22 зарегистрированные версии, это PyKEEN. В её README указаны операции над моделями эмбеддингов, такие как тренировка и оценка моделей. В примере показана модель TransE."
+      },
+      "3bc20470db334b5e4e95e0fb29530b14e457e7fe81c65428ef43bf40692f89d3": {
+        "question": "Какая библиотека компьютерного зрения с лицензией Apache 2.0 имеет больше всего зарегистрированных версий в графе? Приведите четыре семейства моделей с предобученными вариантами из её README.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095736-ZfrI5UDyi4ObNwu9fp3x",
+        "answer": "Библиотека компьютерного зрения с лицензией Apache 2.0, имеющая больше всего зарегистрированных версий, это timm с 51 зарегистрированной версией. Четыре семейства моделей с предобученными вариантами из её README не указаны в предоставленных фрагментах."
+      },
+      "322b993a30810d7b5c0989b24e60a02e5c0b7d0996b759595c731c0e56a794f2": {
+        "question": "Какая библиотека компьютерного зрения с лицензией Apache 2.0 имеет больше всего зарегистрированных версий в графе? Приведите четыре семейства моделей с предобученными вариантами из её README.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798095739-y0HvxZrrfjnNyLvcE9iU",
+        "answer": "Библиотека компьютерного зрения с лицензией Apache 2.0, имеющая больше всего зарегистрированных версий, это timm с 51 версией.\n\nЧетыре семейства моделей с предобученными вариантами из её README:\n1. BEiT\n2. EfficientNet\n3. ResNet\n4. Vision Transformer"
+      }
+    },
+    "2": {
+      "936bb6d4d92a1758f103e0de548058e6c6c2324ea2e9941bfd195cc3d0596c25": {
+        "question": "У каких библиотек экосистемы PyTorch в графе зарегистрировано более 20 версий? Укажите названия и число версий.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798096298-yATb2yEHxW9df0snZuAk",
+        "answer": "Библиотеки экосистемы PyTorch с более чем 20 версиями:\n\n1. pytorch-pretrained-bert - 242\n2. pytorch-transformers - 242\n3. PyTorch Lightning - 208\n4. accelerate - 67\n5. torchmetrics - 63\n6. open-clip-torch - 57\n7. Pyserini - 57\n8. botorch - 55\n9. rotary-embedding-torch - 53\n10. timm - 51\n11. allennlp - 47\n12. kornia - 42\n13. catalyst - 36\n14. peft - 36\n15. pyro-ppl - 36\n16. torchvision - 29\n17. gpytorch - 28\n18. flair - 27\n19. nerfacc - 26\n20. torchaudio - 24\n21. hummingbird-ml - 23\n22. PyKEEN - 22\n23. triton - 22"
+      },
+      "0a73d3d00e67369cca1f9b275978e5ea62131e2e2d9bcd5bde5d62bc2637b06f": {
+        "question": "Сколько различных библиотек связано в графе с каждой лицензией?",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798096303-qIzNC8hRYabN0qC60PdS",
+        "answer": "Лицензия MIT | 23  \nApache License 2.0 | 21  \nмодифицированная лицензия BSD | 6  \n2-пунктная лицензия BSD | 2  \nFree To Use But Restricted | 1"
+      },
+      "61d2e98423bb256b5583187975571acaab9f292c3a8be1b111914d949c95ef0f": {
+        "question": "Какие пять библиотек занимают первые места по числу зарегистрированных в графе версий? При равенстве расположите их по названию.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798096304-QGI8OW5DdxJdmbJ3H1IC",
+        "answer": "pytorch-pretrained-bert  \npytorch-transformers  \nPyTorch Lightning  \naccelerate  \ntorchmetrics"
+      },
+      "33d1fc4e21071450300c92f0fa89d74504f16a9631431edca8ebd38a11c4d14a": {
+        "question": "Какие библиотеки компьютерного зрения зависят от PyTorch и распространяются по лицензии Apache License 2.0? Укажите ссылки на их репозитории.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798096306-asi49YYn0oDieU6Evfsb",
+        "answer": "Библиотеки компьютерного зрения, которые зависят от PyTorch и распространяются по лицензии Apache License 2.0:\n\n1. effdet - https://github.com/rwightman/efficientdet-pytorch\n2. gfpgan - https://github.com/TencentARC/GFPGAN\n3. kornia - https://github.com/kornia/kornia\n4. timm - https://github.com/huggingface/pytorch-image-models"
+      },
+      "3f18b15e786e7d8f771129c8e791c9c39b287abf48251e125230dc63c3a36235": {
+        "question": "Какие десять различных сочетаний библиотеки, номера версии и даты выпуска идут первыми по дате публикации в 2023 году? При равенстве дат отсортируйте по названию библиотеки и номеру версии как строке.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798096308-BaxxelytyPCce9eKNutJ",
+        "answer": "1. pyro-ppl | 1.8.4 | 2023-01-03T00:00:00+00:00\n2. gpytorch | 1.9.1 | 2023-01-04T00:00:00+00:00\n3. open-clip-torch | 2.9.2 | 2023-01-05T00:00:00+00:00\n4. botorch | 0.8.1 | 2023-01-06T00:00:00+00:00\n5. open-clip-torch | 2.9.3 | 2023-01-09T00:00:00+00:00\n6. PyTorch Lightning | 1.9.0 | 2023-01-17T00:00:00+00:00\n7. nerfacc | 0.3.3 | 2023-01-18T00:00:00+00:00\n8. open-clip-torch | 2.10.0 | 2023-01-23T00:00:00+00:00\n9. open-clip-torch | 2.10.1 | 2023-01-24T00:00:00+00:00\n10. pytorch-pretrained-bert | 4.26.0 | 2023-01-25T00:00:00+00:00"
+      },
+      "53931b3392e7bd6d8cbb39562829d0deb647dad2b8da9045fad4923d45979359": {
+        "question": "Какие записи библиотек классифицированы в графе как библиотеки обработки естественного языка NLP? Укажите адреса их репозиториев.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798096315-dcgADEiLtuBzDIaPmwxN",
+        "answer": "Записи библиотек, классифицированные как библиотеки обработки естественного языка NLP, и их репозитории:\n\n1. STonKGs - https://github.com/stonkgs/stonkgs\n2. Stanza - https://github.com/stanfordnlp/stanza\n3. allennlp - https://github.com/allenai/allennlp\n4. attacut - https://github.com/PyThaiNLP/attacut\n5. bert-score - https://github.com/Tiiiger/bert_score\n6. flair - https://github.com/flairNLP/flair\n7. fschat - https://github.com/lm-sys/fastchat\n8. peft - https://github.com/huggingface/peft\n9. pytorch-pretrained-bert - https://github.com/huggingface/transformers\n10. pytorch-transformers - https://github.com/huggingface/transformers\n11. snorkel - https://github.com/snorkel-team/snorkel\n12. torchtext - https://github.com/pytorch/text"
+      },
+      "3e9db0c1253002139d6f1fed076425124ac0f366b11da7164d431afccf51f7f0": {
+        "question": "Какие виды алгоритмов предоставляет Kornia, согласно вступлению её README?",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798096319-6szW98F1KkV0WU7WB6D2",
+        "answer": "Kornia предоставляет алгоритмы для дифференцируемой обработки изображений и геометрического зрения."
+      },
+      "62575ca057f9c8cab60e029a870caf126f0df9338e5ad341e3bc868525dfc895": {
+        "question": "Где началась разработка Pyro и кто поддерживает проект, согласно README?",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798096320-VSCYZDDM0yJdNmVaBqzt",
+        "answer": "Разработка Pyro началась в Uber AI, и проект активно поддерживается сообществом, включая команду в Broad Institute."
+      },
+      "79c7ed5ac71da882582b154931d53cb85254abf90300061eefc709c03b2eb6c3": {
+        "question": "На каких вычислительных конфигурациях Accelerate позволяет запускать один скрипт PyTorch и какие форматы смешанной точности перечислены в README?",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798096322-YDmob7biWQh4px4zgnoq",
+        "answer": "Accelerate позволяет запускать один скрипт PyTorch на следующих вычислительных конфигурациях: single CPU, single GPU, multi-GPUs и TPUs. \n\nФорматы смешанной точности, перечисленные в README: fp8, fp16, bf16."
+      },
+      "edaf48cf7b79e1313a9ad72faa564569758ca121457ee858cced2ebe459af776": {
+        "question": "Какие методы атрибуции перечислены во вступительном абзаце README библиотеки Captum?",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798096324-eyxbRCMwyPIY8GMnhKaW",
+        "answer": "Перечисленные методы атрибуции в README библиотеки Captum: интегрированные градиенты, карты значимости, smoothgrad, vargrad и другие."
+      },
+      "64b94a914afa20fb5da0f3fbab3adda0d799077836bd7a49a51abcd41cdb938b": {
+        "question": "Какая библиотека компьютерного зрения с лицензией Apache 2.0 имеет больше всего зарегистрированных версий в графе? Приведите четыре семейства моделей с предобученными вариантами из её README.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798096327-DDeArmCR4r1bf6SItU4W",
+        "answer": "Библиотека компьютерного зрения с лицензией Apache 2.0, имеющая больше всего зарегистрированных версий, это timm с 51 версией. Четыре семейства моделей с предобученными вариантами из её README: ViT, EVA, BEiT, RepViT."
+      },
+      "7b95c305d2f9cd5866c385692b24eb91800cde62787a9430c0b6694bffbdc5d6": {
+        "question": "Какая библиотека вероятностного и графового машинного обучения с лицензией MIT имеет ровно 22 зарегистрированные версии в графе? Какие операции над моделями эмбеддингов указаны в её README и какая модель показана в примере?",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798096329-LvImgZjNgUCJ8xxPl98e",
+        "answer": "Библиотека вероятностного и графового машинного обучения с лицензией MIT, имеющая 22 зарегистрированные версии, это PyKEEN. В её README указаны операции над моделями эмбеддингов, такие как тренировка и оценка моделей. В примере показана модель TransE."
+      },
+      "322b993a30810d7b5c0989b24e60a02e5c0b7d0996b759595c731c0e56a794f2": {
+        "question": "Какая библиотека компьютерного зрения с лицензией Apache 2.0 имеет больше всего зарегистрированных версий в графе? Приведите четыре семейства моделей с предобученными вариантами из её README.",
+        "model": "openai/gpt-4o-mini",
+        "response_id": "gen-1798096331-W2m2ZTV9S04kKk8dvUnO",
+        "answer": "Библиотека компьютерного зрения с лицензией Apache 2.0, имеющая больше всего зарегистрированных версий, это timm с 51 версией.\n\nЧетыре семейства моделей с предобученными вариантами из её README:\n1. BEiT\n2. EfficientNet\n3. ResNet\n4. Vision Transformer"
+      }
+    }
+  },
+  "retrieval": {
+    "https://raw.githubusercontent.com/huggingface/pytorch-image-models/43b549bfe9d680bc94284cfd0b611152d18e97d7/README.md": "All model architecture families include variants with pretrained weights. There are specific model variants without any weights, it is NOT a bug. Help training new or better weights is always appreciated.\n\n* Aggregating Nested Transformers - https://arxiv.org/abs/2105.12723\n* BEiT - https://arxiv.org/abs/2106.08254\n* BEiT-V2 - https://arxiv.org/abs/2208.06366\n* Big Transfer ResNetV2 (BiT) - https://arxiv.org/abs/1912.11370\n* Bottleneck Transformers - https://arxiv.org/abs/2101.11605\n* CaiT (Class-Attention in Image Transformers) - https://arxiv.org/abs/2103.17239\n* CoaT (Co-Scale Conv-Attentional Image Transformers) - https://arxiv.org/abs/2104.06399\n* CoAtNet (Convolution and Attention) - https://arxiv.org/abs/2106.04803\n* ConvNeXt - https://arxiv.org/abs/2201.03545\n* ConvNeXt-V2 - http://arxiv.org/abs/2301.00808\n* ConViT (Soft Convolutional Inductive Biases Vision Transformers)- https://arxiv.org/abs/2103.10697\n* ConvMixer - https://arxiv.org/abs/2201.09792\n* CPUBone - https://arxiv.org/abs/2603.26425\n* CrossViT - https://arxiv.org/abs/2103.14899\n* CSATv2 - https://huggingface.co/Hyunil/CSATv2\n* CspNet (Cross-Stage Partial Networks) - https://arxiv.org/abs/1911.11929\n* DaViT (Dual Attention Vision Transformer) - https://arxiv.org/abs/2204.03645\n* DeiT - https://arxiv.org/abs/2012.12877\n* DeiT-III - https://arxiv.org/pdf/2204.07118.pdf\n* DenseNet - https://arxiv.org/abs/1608.06993\n* DLA - https://arxiv.org/abs/1707.06484\n* DPN (Dual-Path Network) - https://arxiv.org/abs/1707.01629\n* EdgeNeXt - https://arxiv.org/abs/2206.10589\n* EfficientFormer - https://arxiv.org/abs/2206.01191\n* EfficientFormer-V2 - https://arxiv.org/abs/2212.08059\n* EfficientNet (MBConvNet Family)\n    * EfficientNet NoisyStudent (B0-B7, L2) - https://arxiv.org/abs/1911.04252\n    * EfficientNet AdvProp (B0-B8) - https://arxiv.org/abs/1911.09665\n    * EfficientNet (B0-B7) - https://arxiv.org/abs/1905.11946\n    * EfficientNet-EdgeTPU (S, M, L) - https://ai.googleblog.com/2019/08/efficientnet-edgetpu-creating.html\n    * EfficientNet V2 - https://arxiv.org/abs/2104.00298\n    * FBNet-C - https://arxiv.org/abs/1812.03443\n    * MixNet - https://arxiv.org/abs/1907.09595\n    * MNASNet B1, A1 (Squeeze-Excite), and Small - https://arxiv.org/abs/1807.11626\n    * MobileNet-V2 - https://arxiv.org/abs/1801.04381\n    * Single-Path NAS - https://arxiv.org/abs/1904.02877\n    * TinyNet - https://arxiv.org/abs/2010.14819\n* EfficientViT (MIT) - https://arxiv.org/abs/2205.14756\n* EfficientViT (MSRA) - https://arxiv.org/abs/2305.07027\n* EVA (RoPE ViT family)\n    * EVA - https://arxiv.org/abs/2211.07636\n    * EVA-02 - https://arxiv.org/abs/2303.11331\n    * EVA-CLIP - https://arxiv.org/abs/2303.15389\n    * DINOv3 - https://arxiv.org/abs/2508.10104\n    * Efficient Universal Perception Encoder (EUPE) - https://arxiv.org/abs/2603.22387\n    * LingBot-Vision - https://arxiv.org/abs/2607.05247\n    * Perception Encoder (PE) - https://arxiv.org/abs/2504.13181\n    * RoPE-ViT - https://arxiv.org/abs/2403.13298\n* FasterNet - https://arxiv.org/abs/2303.03667\n* FastViT - https://arxiv.org/abs/2303.14189\n* FocalNet (Focal Modulation Networks) - https://arxiv.org/abs/2203.11926\n* GCViT (Global Context Vision Transformer) - https://arxiv.org/abs/2206.09959\n* Gemma4 ViT encoder - https://arxiv.org/abs/2607.02770\n* GhostNet - https://arxiv.org/abs/1911.11907\n* GhostNet-V2 - https://arxiv.org/abs/2211.12905\n* GhostNet-V3 - https://arxiv.org/abs/2404.11202\n* gMLP - https://arxiv.org/abs/2105.08050\n* GPU-Efficient Networks - https://arxiv.org/abs/2006.14090\n* Halo Nets - https://arxiv.org/abs/2103.12731\n* HGNet / HGNet-V2 - TBD\n* Hiera (family)\n    * Hiera - https://arxiv.org/abs/2306.00989\n    * SAM 2 / 2.1 Hiera image encoders - https://arxiv.org/abs/2408.00714\n* HRNet - https://arxiv.org/abs/1908.07919\n* InceptionNeXt - https://arxiv.org/abs/2303.16900\n* Inception-V3 - https://arxiv.org/abs/1512.00567\n* Inception-ResNet-V2 and Inception-V4 - https://arxiv.org/abs/1602.07261\n* Lambda Networks - https://arxiv.org/abs/2102.08602\n* LCNet-V2 - TBD\n* LeViT (Vision Transformer in ConvNet's Clothing) - https://arxiv.org/abs/2104.01136\n* MambaOut - https://arxiv.org/abs/2405.07992\n* MaxViT (Multi-Axis Vision Transformer) - https://arxiv.org/abs/2204.01697\n* MetaFormer (PoolFormer-v2, ConvFormer, CAFormer) - https://arxiv.org/abs/2210.13452\n* MLP-Mixer - https://arxiv.org/abs/2105.01601\n* MobileCLIP - https://arxiv.org/abs/2311.17049\n* MobileNet-V3 (MBConvNet w/ Efficient Head) - https://arxiv.org/abs/1905.02244\n  * FBNet-V3 - https://arxiv.org/abs/2006.02049\n  * HardCoRe-NAS - https://arxiv.org/abs/2102.11646\n  * LCNet - https://arxiv.org/abs/2109.15099\n* MobileNetV4 - https://arxiv.org/abs/2404.10518\n* MobileNetV5 (Gemma 3n vision encoder) - https://ai.google.dev/gemma/docs/gemma-3n\n* MobileOne - https://arxiv.org/abs/2206.04040\n* MobileViT - https://arxiv.org/abs/2110.02178\n* MobileViT-V2 - https://arxiv.org/abs/2206.02680\n* MViT-V2 (Improved Multiscale Vision Transformer) - https://arxiv.org/abs/2112.01526\n* NaFlexViT (NaViT / FlexiViT family)\n    * NaViT - https://arxiv.org/abs/2307.06304\n    * FlexiViT - https://arxiv.org/abs/2212.08013\n    * SigLIP 2 NaFlex image encoders - https://arxiv.org/abs/2502.14786\n* NASNet-A - https://arxiv.org/abs/1707.07012\n* NesT - https://arxiv.org/abs/2105.12723\n* Next-ViT - https://arxiv.org/abs/2207.05501\n* NFNet-F - https://arxiv.org/abs/2102.06171\n* NF-RegNet / NF-ResNet - https://arxiv.org/abs/2101.08692\n* PNasNet - https://arxiv.org/abs/1712.00559\n* PoolFormer (MetaFormer) - https://arxiv.org/abs/2111.11418\n* Pooling-based Vision Transformer (PiT) - https://arxiv.org/abs/2103.16302\n* PVT-V2 (Improved Pyramid Vision Transformer) - https://arxiv.org/abs/2106.13797\n* RDNet (DenseNets Reloaded) - https://arxiv.org/abs/2403.19588\n* RegNet - https://arxiv.org/abs/2003.13678\n* RegNetZ - https://arxiv.org/abs/2103.06877\n* RepVGG - https://arxiv.org/abs/2101.03697\n* RepGhostNet - https://arxiv.org/abs/2211.06088\n* RepViT - https://arxiv.org/abs/2307.09283\n* ResMLP - https://arxiv.org/abs/2105.03404\n* ResNet/ResNeXt\n    * ResNet (v1b/v1.5) - https://arxiv.org/abs/1512.03385\n    * ResNeXt - https://arxiv.org/abs/1611.05431\n    * 'Bag of Tricks' / Gluon C, D, E, S variations - https://arxiv.org/abs/1812.01187\n    * Weakly-supervised (WSL) Instagram pretrained / ImageNet tuned ResNeXt101 - https://arxiv.org/abs/1805.00932\n    * Semi-supervised (SSL) / Semi-weakly Supervised (SWSL) ResNet/ResNeXts - https://arxiv.org/abs/1905.00546\n    * ECA-Net (ECAResNet) - https://arxiv.org/abs/1910.03151v4\n    * Squeeze-and-Excitation Networks (SEResNet) - https://arxiv.org/abs/1709.01507\n    * ResNet-RS - https://arxiv.org/abs/2103.07579\n* Res2Net - https://arxiv.org/abs/1904.01169\n* ResNeSt - https://arxiv.org/abs/2004.08955\n* ReXNet - https://arxiv.org/abs/2007.00992\n* SelecSLS - https://arxiv.org/abs/1907.00837\n* Selective Kernel Networks - https://arxiv.org/abs/1903.06586\n* Sequencer2D - https://arxiv.org/abs/2205.01972\n* SHViT - https://arxiv.org/abs/2401.16456\n* StarNet - https://arxiv.org/abs/2403.19967\n* SwiftFormer - https://arxiv.org/pdf/2303.15446\n* Swin S3 (AutoFormerV2) - https://arxiv.org/abs/2111.14725\n* Swin Transformer - https://arxiv.org/abs/2103.14030\n* Swin Transformer V2 - https://arxiv.org/abs/2111.09883\n* TinyViT - https://arxiv.org/abs/2207.10666\n* Transformer-iN-Transformer (TNT) - https://arxiv.org/abs/2103.00112\n* TResNet - https://arxiv.org/abs/2003.13630\n* Twins (Spatial Attention in Vision Transformers) - https://arxiv.org/pdf/2104.13840.pdf\n* VGG - https://arxiv.org/abs/1409.1556\n* Visformer - https://arxiv.org/abs/2104.12533\n* Vision Transformer (family)\n    * Vision Transformer (ViT) - https://arxiv.org/abs/2010.11929\n    * AIMv2 - https://arxiv.org/abs/2411.14402\n    * AugReg (How to train your ViT?) - https://arxiv.org/abs/2106.10270\n    * BEiT3 - https://arxiv.org/abs/2208.10442\n    * CLIP image encoders - https://arxiv.org/abs/2103.00020\n    * DINO - https://arxiv.org/abs/2104.14294\n    * DINOv2 / Vision Transformers Need Registers - https://arxiv.org/abs/2304.07193, https://arxiv.org/abs/2309.16588\n    * FlexiViT - https://arxiv.org/abs/2212.08013\n    * I-JEPA - https://arxiv.org/abs/2301.08243\n    * InternViT (InternVL vision encoder) - https://arxiv.org/abs/2312.14238\n    * MAE - https://arxiv.org/abs/2111.06377\n    * Sharpness-Aware Minimization (SAM) ViT weights - https://arxiv.org/abs/2106.01548\n    * Scaling Vision Transformers - https://arxiv.org/abs/2106.04560\n    * SigLIP image encoders - https://arxiv.org/abs/2303.15343\n    * SigLIP 2 image encoders - https://arxiv.org/abs/2502.14786\n    * TIPSv2 - https://arxiv.org/abs/2604.12012\n* ViTamin - https://arxiv.org/abs/2404.02132\n* Segment Anything (SAM) ViT image encoders - https://arxiv.org/abs/2304.02643\n* VOLO (Vision Outlooker) - https://arxiv.org/abs/2106.13112\n* VovNet V2 and V1 - https://arxiv.org/abs/1911.06667\n* Xception - https://arxiv.org/abs/1610.02357\n* Xception (Modified Aligned, Gluon) - https://arxiv.org/abs/1802.02611\n* Xception (Modified Aligned, TF) - https://arxiv.org/abs/1802.02611\n* XCiT (Cross-Covariance Image Transformers) - https://arxiv.org/abs/2106.09681",
+    "2e5698e996a396ec506d3b422fda89888e96e38636a9295fddf0328973cf4ffd": [
+      363,
+      10,
+      42,
+      22,
+      41,
+      216,
+      79,
+      97
+    ]
+  }
+}
