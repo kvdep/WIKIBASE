@@ -74,10 +74,11 @@ try {
             }
             $newHeader.HeadingFormat = -1
             $newHeader.Range.Font.Name = 'Times New Roman'
-            $newHeader.Range.Font.Size = 12
+            $newHeader.Range.Font.Size = 11
             $newHeader.Range.Font.Color = 0
             $newHeader.Range.Font.Bold = -1
             $newHeader.Range.ParagraphFormat.FirstLineIndent = 0
+            $newHeader.Range.ParagraphFormat.Alignment = 1
             $newHeader.Range.ParagraphFormat.SpaceBefore = 0
             $newHeader.Range.ParagraphFormat.SpaceAfter = 0
             $newHeader.Range.ParagraphFormat.LineSpacingRule = 0
@@ -92,7 +93,7 @@ try {
             $caption = $document.Range($captionStart, $captionStart + $captionText.Length)
             $caption.Style = $document.Styles.Item($wdStyleCaption)
             $caption.Font.Name = 'Times New Roman'
-            $caption.Font.Size = 14
+            $caption.Font.Size = 12
             $caption.Font.Bold = 0
             $caption.Font.Color = 0
             $caption.ParagraphFormat.Alignment = 0
@@ -110,9 +111,23 @@ try {
     }
     Update-Kr2Contents $document
     $document.Repaginate()
+    $null = $document.Fields.Update()
+    $document.Repaginate()
     $pages = $document.ComputeStatistics($wdStatisticPages)
+    foreach ($field in $document.Fields) {
+        if (([string]$field.Code.Text).Trim() -match '^NUMPAGES(?:\s|$)') {
+            $null = $field.Update()
+            if (([string]$field.Result.Text).Trim() -ne [string]$pages) {
+                throw "Поле NUMPAGES не совпадает с числом страниц $pages."
+            }
+        }
+    }
     $document.Save()
+    $document.Repaginate()
+    $pdf = [System.IO.Path]::ChangeExtension($source, '.pdf')
+    $document.ExportAsFixedFormat($pdf, 17)
     Write-Output "Обновлено содержание. Страниц $pages, продолжений таблиц $parts."
+    Write-Output "Сохранён PDF $pdf"
 }
 finally {
     $noSave = 0

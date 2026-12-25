@@ -184,7 +184,7 @@ def load_sources(root):
 def score(rows, verdict):
     correct = sum(row[verdict] == "верно" for row in rows)
     percentage = f"{100 * correct / len(rows):.1f}".replace(".", ",")
-    return f"{correct}/{len(rows)} ({percentage} %)"
+    return f"{correct}/{len(rows)} ({percentage} %)"
 
 
 def set_font(style, size):
@@ -201,6 +201,8 @@ def set_font(style, size):
         fonts.set(qn("w:" + name), "Times New Roman")
     for name in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
         fonts.attrib.pop(qn("w:" + name), None)
+    for spacing in properties.findall(qn("w:spacing")):
+        properties.remove(spacing)
 
 
 def add_link(paragraph, title, target):
@@ -255,7 +257,7 @@ def add_table(document, caption, headers, rows, widths):
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
             cell.text = str(value)
             margins = OxmlElement("w:tcMar")
-            for side, amount in (("top", 65), ("bottom", 65), ("left", 95), ("right", 95)):
+            for side, amount in (("top", 45), ("bottom", 45), ("left", 95), ("right", 95)):
                 margin = OxmlElement("w:" + side)
                 margin.set(qn("w:w"), str(amount))
                 margin.set(qn("w:type"), "dxa")
@@ -266,12 +268,12 @@ def add_table(document, caption, headers, rows, widths):
                 paragraph.paragraph_format.space_before = Pt(0)
                 paragraph.paragraph_format.first_line_indent = Cm(0)
                 paragraph.paragraph_format.line_spacing = 1.0
-                paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER if index == 0 else WD_ALIGN_PARAGRAPH.LEFT
                 paragraph.paragraph_format.keep_together = False
                 paragraph.paragraph_format.keep_with_next = index == 0
                 for run in paragraph.runs:
                     run.font.name = "Times New Roman"
-                    run.font.size = Pt(12)
+                    run.font.size = Pt(11)
                     run.font.color.rgb = RGBColor(0, 0, 0)
                     run.bold = index == 0
             if index == 0:
@@ -372,7 +374,7 @@ def add_bibliography(document):
         ("PyTorch Image Models. README. Раздел Models. Версия 43b549bfe9d680bc94284cfd0b611152d18e97d7", "https://github.com/huggingface/pytorch-image-models/blob/43b549bfe9d680bc94284cfd0b611152d18e97d7/README.md#L239-L376"),
     ]
     for number, (title, target) in enumerate(sources, 1):
-        paragraph = document.add_paragraph(f"{number} {title}. — Текст : электронный. — URL: ")
+        paragraph = document.add_paragraph(f"{number}. {title}. — Текст : электронный. — URL: ", style="Bibliography")
         paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
         add_link(paragraph, target, target)
         paragraph.add_run(f" (дата обращения: {ACCESS_DATE}).")
@@ -388,7 +390,7 @@ def create_report(sources, output):
     section.left_margin, section.right_margin = Cm(3), Cm(1.5)
     section.top_margin, section.bottom_margin = Cm(2), Cm(2)
     section.different_first_page_header_footer = True
-    for name in ("TOC 1", "TOC 2"):
+    for name in ("TOC 1", "TOC 2", "Bibliography"):
         if name not in document.styles:
             document.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
     for name in ("Normal", "Title", "Subtitle", "Heading 1", "Heading 2", "Footer", "Caption", "TOC 1", "TOC 2"):
@@ -418,8 +420,24 @@ def create_report(sources, output):
         style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
         style.paragraph_format.keep_with_next = True
     document.styles["Heading 1"].paragraph_format.page_break_before = True
+    document.styles["Heading 1"].paragraph_format.space_after = Pt(14)
+    document.styles["Title"].font.bold = True
+    document.styles["Title"].paragraph_format.space_after = Pt(14)
+    document.styles["Title"].paragraph_format.keep_with_next = True
+    set_font(document.styles["Footer"], 12)
+    document.styles["Footer"].paragraph_format.line_spacing = 1.0
+    bibliography = document.styles["Bibliography"]
+    set_font(bibliography, 12)
+    bibliography.paragraph_format.first_line_indent = Cm(0)
+    bibliography.paragraph_format.line_spacing = Pt(15)
+    bibliography.paragraph_format.space_after = Pt(3)
+    set_font(document.styles["Caption"], 12)
+    document.styles["Caption"].font.bold = False
     document.styles["Caption"].font.italic = False
     document.styles["Caption"].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    document.styles["Caption"].paragraph_format.line_spacing = 1.0
+    document.styles["Caption"].paragraph_format.space_before = Pt(6)
+    document.styles["Caption"].paragraph_format.space_after = Pt(4)
     footer = section.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
     field = OxmlElement("w:fldSimple")
@@ -440,17 +458,54 @@ def create_report(sources, output):
     ars_strict = ars_correct - sum(row["ars_verdict"] == "верно" and row["number"] in (3, 12) for row in rows)
     text_strict = text_correct - sum(row["text_verdict"] == "верно" and row["number"] == 3 for row in rows)
 
-    document.add_paragraph(
-        "Федеральное государственное образовательное бюджетное учреждение высшего образования\n"
-        "«Финансовый университет при Правительстве Российской Федерации»", style="Subtitle",
-    )
-    title = document.add_paragraph("КОНТРОЛЬНАЯ РАБОТА № 2", style="Title")
-    title.paragraph_format.space_before = Pt(110)
-    document.add_paragraph("по дисциплине «Семантические технологии»", style="Subtitle")
-    document.add_paragraph("Разработка и оценка методов поиска ответов\nпо базе знаний WIKIBASE", style="Subtitle")
-    city = document.add_paragraph("Москва\n2026", style="Subtitle")
-    city.paragraph_format.space_before = Pt(210)
+    university = document.add_paragraph(style="Subtitle")
+    university.add_run("Федеральное государственное образовательное бюджетное учреждение\nвысшего образования\n")
+    university.add_run("«Финансовый университет при Правительстве Российской Федерации»").bold = True
+    title = document.add_paragraph("ОТЧЕТ О КОНТРОЛЬНОЙ РАБОТЕ № 2", style="Title")
+    title.runs[0].font.size = Pt(16)
+    title.paragraph_format.space_before = Pt(140)
+    discipline = document.add_paragraph("по дисциплине «Семантические технологии»", style="Subtitle")
+    discipline.paragraph_format.space_after = Pt(30)
+    topic = document.add_paragraph("Разработка и оценка методов поиска ответов\nпо базе знаний WIKIBASE", style="Subtitle")
+    topic.runs[0].bold = True
+    city = section.first_page_footer.paragraphs[0]
+    city.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    city.add_run("Москва 2026").font.size = Pt(14)
+
+    abstract = document.add_paragraph("РЕФЕРАТ", style="Title")
+    abstract.paragraph_format.page_break_before = True
+    report_counts = document.add_paragraph()
+    report_counts.paragraph_format.first_line_indent = Cm(0)
+    page_count = OxmlElement("w:fldSimple")
+    page_count.set(qn("w:instr"), "NUMPAGES")
+    report_counts._p.append(page_count)
+    keywords = document.add_paragraph("БАЗА ЗНАНИЙ, RDF, SPARQL, RAG, МАРШРУТИЗАЦИЯ, TEXT2SPARQL, ИЗВЛЕЧЕНИЕ ФАКТОВ, ОЦЕНКА ОТВЕТОВ")
+    keywords.paragraph_format.first_line_indent = Cm(0)
+    keywords.paragraph_format.space_before = Pt(14)
+    keywords.paragraph_format.space_after = Pt(14)
+    document.add_paragraph("В работе сравниваются три способа получения ответов по базе знаний WIKIBASE. Объект исследования — поиск по графу библиотек PyTorch и сохранённым документам README. Цель работы состоит в проверке того, как выбор источников и способ извлечения фактов влияют на полноту ответа языковой модели.")
+    document.add_paragraph("Базовый метод ищет текстовые карточки и фрагменты README по эмбеддингам. Метод ARS использует ручную маршрутизацию и шаблоны SPARQL. В Text2SPARQL языковая модель выбирает маршрут и строит запрос по онтологии, а текстовый поиск выполняется с помощью TF-IDF. Модель формирования ответов — GPT-4o mini. Все методы проверены на общих 12 вопросах, включающих графовые, текстовые и комбинированные запросы.")
+    document.add_paragraph(f"По единой ручной оценке бейзлайн дал {score(rows, 'baseline_verdict')}, ARS — {score(rows, 'ars_verdict')}, Text2SPARQL — {score(rows, 'text_verdict')}. Полные ответы, эталоны и обоснования сохранены в приложении. Для ARS отдельно рассмотрены повторный прогон и контрольный опыт с расширенным README timm.")
+    document.add_paragraph("Результат ограничен исходными вопросами и сохранённым снимком данных. Правила и промпты разрабатывались на этом же наборе. Отчёт и его показатели воспроизводятся из ноутбуков, протоколов ручной оценки и кэшей без повторных обращений к моделям.")
     add_contents(document)
+
+    add_section(document, "ПЕРЕЧЕНЬ СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ", centered=True)
+    for definition in (
+        "RDF — модель представления данных в виде триплетов «субъект — предикат — объект».",
+        "SPARQL — язык запросов к RDF-графам.",
+        "RAG — формирование ответа языковой моделью по предварительно найденным сведениям.",
+        "LLM — большая языковая модель.",
+        "ARS — обозначение метода с ручной маршрутизацией и шаблонами SPARQL.",
+        "Text2SPARQL — построение запроса SPARQL по вопросу на естественном языке.",
+        "TF-IDF — взвешивание слов по частоте в документе и распространённости в корпусе.",
+        "URI — идентификатор ресурса, используемый для узлов и свойств графа.",
+        "QID — идентификатор сущности Wikidata для связи графа с текстовым корпусом.",
+        "README — документ с описанием программной библиотеки.",
+        "top-k — число записей, отбираемых поиском для формирования контекста.",
+    ):
+        definition_paragraph = document.add_paragraph(definition)
+        definition_paragraph.paragraph_format.first_line_indent = Cm(0)
+        definition_paragraph.paragraph_format.space_after = Pt(6)
 
     add_section(document, "ВВЕДЕНИЕ", centered=True)
     document.add_paragraph("Цель работы — разработать и сравнить методы получения ответов из базы знаний, созданной в контрольной работе № 1. Предметная область включает библиотеки экосистемы PyTorch, их лицензии, репозитории и выпуски версий [1, 2].")
@@ -526,6 +581,7 @@ def create_report(sources, output):
     for category in (*CATEGORIES, "Все вопросы"):
         part = rows if category == "Все вопросы" else [row for row in rows if row["category"] == category]
         summary.append([category, score(part, "baseline_verdict"), score(part, "ars_verdict"), score(part, "text_verdict")])
+    document.add_paragraph(f"Полные формулировки, эталоны, ответы и комментарии приведены в приложении А. Если дополнительно требовать числа версий в В3 и Nations в В12, результат ARS составит {ars_strict} из {len(rows)}. Для Text2SPARQL дополнительное требование чисел в В3 снизит итог до {text_strict} из {len(rows)}.")
     document.add_paragraph("Общие результаты приведены в таблице 7 и на рисунке 1. Для всех методов используются одинаковые вопросы и критерии ручной оценки.")
     add_table(document, "Таблица 7 — Правильность ответов по типам вопросов", ["Тип вопросов", "Бейзлайн", "ARS", "Text2SPARQL"], summary, [4.5, 4, 4, 4])
     add_accuracy_figure(document, rows)
@@ -533,12 +589,11 @@ def create_report(sources, output):
     add_table(document, "Таблица 8 — Вердикты по всем вопросам", ["№", "Тип", "Бейзлайн", "ARS", "Text2SPARQL"], [
         [f"В{row['number']}", row["category"], row["baseline_verdict"], row["ars_verdict"], row["text_verdict"]] for row in rows
     ], [1.7, 4.1, 3.5, 3.4, 3.8])
-    document.add_paragraph(f"Полные формулировки, эталоны, ответы и комментарии приведены в приложении А. Если дополнительно требовать числа версий в В3 и Nations в В12, результат ARS составит {ars_strict} из {len(rows)}. Для Text2SPARQL дополнительное требование чисел в В3 снизит итог до {text_strict} из {len(rows)}.")
 
     add_section(document, "6 Ошибки и ограничения")
     orphan_count = sum(item[2] == 0 for item in sources["licenses"])
     document.add_paragraph(f"В графе обнаружено {len(sources['licenses'])} узлов лицензий. У {orphan_count} из них отсутствуют входящие связи hasLicense от библиотек. Полный перечень приведён в таблице 9. Для отбора библиотек по лицензии требуется выбирать узел, с которым действительно связаны библиотечные сущности.")
-    add_table(document, "Таблица 9 — Связи узлов лицензий с библиотеками", ["Узел лицензии", "Название", "Библиотек", "owl:sameAs"], sources["licenses"], [5.8, 6, 2, 2.7])
+    add_table(document, "Таблица 9 — Связи узлов лицензий с библиотеками", ["Узел лицензии", "Название", "Связей", "owl:sameAs"], sources["licenses"], [5.8, 6, 2, 2.7])
     document.add_paragraph("Text2SPARQL выбирает в части вопросов существующие старые узлы лицензий без нужных входящих связей. Это приводит к пустой выдаче. Другие ошибки возникают при извлечении README и формировании ответа. Их разбор приведён в таблице 10 [7].")
     add_table(document, "Таблица 10 — Причины ошибок и ограничения методов", ["Наблюдение", "Причина и следствие"], [
         ["В4, В11, В12 в Text2SPARQL", "Выбраны существующие старые узлы лицензий без входящих hasLicense. Запросы возвращают пустую выдачу."],
@@ -547,11 +602,11 @@ def create_report(sources, output):
         ["В3 в Text2SPARQL", "Запрос возвращает 52 строки без LIMIT. Генератор выбирает правильные первые пять. Правильный итоговый ответ не гарантирует оптимальности запроса."],
         ["В11 в ARS", "Модель перечисляет архитектуры из новостей timm. Эти упоминания не подтверждают наличие предобученных вариантов. Полный раздел Models отсутствует в исходном усечённом README."],
     ], [4.5, 12])
-    document.add_paragraph("Все основные метрики относятся к исходным 12 вопросам и сохранённому снимку данных. Правила ARS и промпт Text2SPARQL разрабатывались на этом же наборе. Отдельная оценка на новых вопросах и проверка статистической устойчивости не проводились. Сравнение отражает совместный эффект маршрутизации, поиска, объёма контекста и генерации. Изменение корпуса или правил требует нового прогона и ручной проверки.")
 
     add_section(document, "7 Контрольный опыт и повторяемость")
     document.add_paragraph("Для В11 отдельно расширен README timm разделом Models из зафиксированной версии исходного документа [12]. Оба сравниваемых метода получили одинаковый расширенный корпус. Размер индекса бейзлайна увеличился с 366 до 378 записей. В его top-8 попала карточка timm, а нужный README не был извлечён. ARS выбрал текст по QID и дал подтверждённые семейства BEiT, EfficientNet, ResNet и Vision Transformer. Ответ бейзлайна остался неверным, ответ ARS стал верным. Этот контрольный опыт исключён из основной таблицы точности [4, 6, 8].")
     document.add_paragraph(f"Для ARS сохранены два независимых прогона. У {sources['ars_shared']} общих запросов — 12 основных и одного контрольного — совпали {sources['ars_equal']} текстов ответов, различаются {sources['ars_distinct']} идентификаторов API. Совпадение повторов характеризует устойчивость генерации на этих входах. Правильность устанавливается отдельной проверкой по источникам [8].")
+    document.add_paragraph("Все основные метрики относятся к исходным 12 вопросам и сохранённому снимку данных. Правила ARS и промпт Text2SPARQL разрабатывались на этом же наборе. Отдельная оценка на новых вопросах и проверка статистической устойчивости не проводились. Сравнение отражает совместный эффект маршрутизации, поиска, объёма контекста и генерации. Изменение корпуса или правил требует нового прогона и ручной проверки.")
 
     add_section(document, "8 Воспроизведение и состав материалов")
     document.add_paragraph("Граф, онтология и корпус сохранены в корне WIKIBASE и каталоге data. Результаты бейзлайна читаются из выполненного ноутбука. ARS воспроизводится при LIVE=False и RUN=1 или RUN=2. Text2SPARQL по умолчанию читает кэш при WIKIBASE_LIVE=0. Отчёт строится из сохранённых протоколов и ответов без вызовов моделей. Состав материалов приведён в таблице 11.")
@@ -585,6 +640,7 @@ def create_report(sources, output):
             [f"Text2SPARQL\n{row['text_verdict']}", row["text"]],
             ["Комментарий ARS", row["ars_reason"]], ["Комментарий Text2SPARQL", row["text_reason"]],
         ], [3.1, 13.4])
+    report_counts.add_run(f" с., 1 рис., {len(document.tables)} табл., 12 источников.")
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_name(output.stem + ".tmp.docx")
     document.save(temporary)
